@@ -465,7 +465,7 @@
         if (f.blocking || f.crouch) spd = 0;
         var mvx = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
         if (!airborne) f.vx = mvx * spd;
-        if (inp.pressed.up && !airborne && !f.crouch) { f.vy = -820; }
+        if (inp.pressed.up && !inp.l2 && !airborne && !f.crouch) { f.vy = -820; } // holding L2 + up aims high instead of jumping
         if (!airborne) {
           if (f.blocking) f.state = 'block';
           else if (f.crouch) f.state = 'crouch';
