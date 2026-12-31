@@ -1,7 +1,7 @@
 /* On-screen touch controls for landscape phones. Feeds window.TOUCH, read by PadReader for player 1. */
 (function () {
   'use strict';
-  var T = window.TOUCH = { left: false, right: false, up: false, down: false, S: false, T: false, X: false, O: false, l2: false, r1: false, start: false, active: false };
+  var T = window.TOUCH = { left: false, right: false, up: false, down: false, S: false, T: false, X: false, O: false, l2: false, l1: false, r1: false, start: false, active: false };
   var isTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0 || /Android|iPhone|iPad/i.test(navigator.userAgent);
   var forced = /[?&]touch=1/.test(location.search);
 
@@ -20,6 +20,7 @@
     '<div class="tb tb-o" data-b="O">&#9675;</div>' +
     '<div class="tb tb-x" data-b="X">&#10005;</div>' +
     '<div class="tb tb-l2" data-b="l2">L2</div>' +
+    '<div class="tb tb-l1" data-b="l1">L1</div>' +
     '<div class="tb tb-r1" data-b="r1">R1</div>' +
     '<div class="tb tb-menu" data-b="start">&#9776;</div>';
   document.body.appendChild(root);
@@ -61,7 +62,7 @@
     body.style.setProperty('--band', band + 'px');
     if (window.SFGAME && window.SFGAME.scale) { try { window.SFGAME.scale.refresh(); } catch (e) {} }
 
-    var stick = q('#stick'), l2 = q('.tb-l2'), r1 = q('.tb-r1'), menu = q('.tb-menu');
+    var stick = q('#stick'), l2 = q('.tb-l2'), r1 = q('.tb-r1'), l1 = q('.tb-l1'), menu = q('.tb-menu');
     var bt = { T: q('.tb-t'), S: q('.tb-s'), O: q('.tb-o'), X: q('.tb-x') };
     if (mode === 'side') {
       // margin actually available beside the 16:9 canvas
@@ -74,6 +75,7 @@
       place(stick, cxL, vh * 0.50, ss);
       var ls = Math.min(m * 0.52, vh * 0.19);
       place(l2, cxL, vh - pad - ls / 2, ls, ls * 0.36);
+      place(l1, cxL, (vh - pad - ls / 2) - ls - 8, ls, ls * 0.36);
       // right column top to bottom: menu, R1, then diamond (S left, O right, T top, X bottom)
       var ms = Math.min(m * 0.36, vh * 0.13);
       place(menu, cxR, pad + ms / 2, ms, ms * 0.5);
@@ -95,6 +97,7 @@
       place(stick, pad2 + ss2 / 2 + vw * 0.02, top + band / 2, ss2);
       var ls2 = ss2 * 0.55;
       place(l2, pad2 + ss2 + vw * 0.02 + ls2 * 0.7, top + band / 2, ls2, ls2 * 0.36);
+      place(l1, pad2 + ss2 + vw * 0.02 + ls2 * 0.7 + ls2 + 10, top + band / 2, ls2, ls2 * 0.36);
       var bs2 = Math.min((band - 2 * pad2) / 3.2, vw * 0.1);
       var gap2 = bs2 * 1.1;
       var cx2 = vw - pad2 - vw * 0.02 - bs2 / 2 - gap2;
@@ -114,6 +117,7 @@
       place(stick, ss3 * 0.6, vh - ss3 * 0.6, ss3);
       var ls3 = ss3 * 0.48;
       place(l2, ss3 * 1.2 + ls3 * 0.6, vh - ls3 * 0.65, ls3, ls3 * 0.36);
+      place(l1, ss3 * 1.2 + ls3 * 0.6, (vh - ls3 * 0.65) - ls3 - 8, ls3, ls3 * 0.36);
       var bs3 = u * 0.105;
       var gap3 = bs3 * 1.08;
       var cx3 = vw - bs3 * 0.58 - gap3, cy3 = vh - bs3 * 0.58 - gap3;

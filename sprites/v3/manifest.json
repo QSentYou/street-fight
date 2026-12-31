@@ -1,0 +1,1264 @@
+{
+  "version": "3.2",
+  "frameWidth": 400,
+  "frameHeight": 360,
+  "anchor": {
+    "x": 200,
+    "y": 340
+  },
+  "facing": "right",
+  "pairedConvention": "Attacker faces right at (ax, ay). Defender is drawn with flipX=true (facing left) at (ax + dx, ay + dy).",
+  "characters": {
+    "executive": {
+      "conceptRef": "models/executive-v2.jpg",
+      "animations": {
+        "tackle_shoot": {
+          "frameCount": 6,
+          "fps": 9,
+          "loop": false,
+          "files": [
+            "executive/tackle_shoot/01.png",
+            "executive/tackle_shoot/02.png",
+            "executive/tackle_shoot/03.png",
+            "executive/tackle_shoot/04.png",
+            "executive/tackle_shoot/05.png",
+            "executive/tackle_shoot/06.png"
+          ],
+          "sheet": "executive/tackle_shoot/sheet.png",
+          "qcGif": "_qc/gif/executive_tackle_shoot.gif",
+          "pair": {
+            "role": "attacker",
+            "partnerChar": "bruiser",
+            "partnerAnim": "tackled_takedown",
+            "defenderFlipX": true,
+            "offsets": [
+              {
+                "dx": 175,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 135,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 100,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 95,
+                "dy": -12,
+                "front": "attacker"
+              },
+              {
+                "dx": 145,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 190,
+                "dy": 0,
+                "front": "attacker"
+              }
+            ],
+            "qcPairedGif": "_qc/paired/tackle_exec_vs_bruiser.gif"
+          }
+        },
+        "tackled_takedown": {
+          "frameCount": 6,
+          "fps": 9,
+          "loop": false,
+          "files": [
+            "executive/tackled_takedown/01.png",
+            "executive/tackled_takedown/02.png",
+            "executive/tackled_takedown/03.png",
+            "executive/tackled_takedown/04.png",
+            "executive/tackled_takedown/05.png",
+            "executive/tackled_takedown/06.png"
+          ],
+          "sheet": "executive/tackled_takedown/sheet.png",
+          "qcGif": "_qc/gif/executive_tackled_takedown.gif",
+          "pair": {
+            "role": "defender",
+            "partnerChar": "bruiser",
+            "partnerAnim": "tackle_shoot",
+            "defenderFlipX": true,
+            "offsets": [
+              {
+                "dx": 180,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 135,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 100,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 120,
+                "dy": -10,
+                "front": "defender"
+              },
+              {
+                "dx": 170,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 200,
+                "dy": 0,
+                "front": "attacker"
+              }
+            ],
+            "qcPairedGif": "_qc/paired/tackle_bruiser_vs_exec.gif"
+          }
+        },
+        "hip_toss": {
+          "frameCount": 6,
+          "fps": 9,
+          "loop": false,
+          "files": [
+            "executive/hip_toss/01.png",
+            "executive/hip_toss/02.png",
+            "executive/hip_toss/03.png",
+            "executive/hip_toss/04.png",
+            "executive/hip_toss/05.png",
+            "executive/hip_toss/06.png"
+          ],
+          "sheet": "executive/hip_toss/sheet.png",
+          "qcGif": "_qc/gif/executive_hip_toss.gif",
+          "pair": {
+            "role": "attacker",
+            "partnerChar": "bruiser",
+            "partnerAnim": "hip_tossed",
+            "defenderFlipX": true,
+            "offsets": [
+              {
+                "dx": 140,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 90,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 50,
+                "dy": -10,
+                "front": "defender"
+              },
+              {
+                "dx": 110,
+                "dy": -15,
+                "front": "defender"
+              },
+              {
+                "dx": 175,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 195,
+                "dy": 0,
+                "front": "attacker"
+              }
+            ],
+            "qcPairedGif": "_qc/paired/hip_toss_exec_vs_bruiser.gif"
+          }
+        },
+        "hip_tossed": {
+          "frameCount": 6,
+          "fps": 9,
+          "loop": false,
+          "files": [
+            "executive/hip_tossed/01.png",
+            "executive/hip_tossed/02.png",
+            "executive/hip_tossed/03.png",
+            "executive/hip_tossed/04.png",
+            "executive/hip_tossed/05.png",
+            "executive/hip_tossed/06.png"
+          ],
+          "sheet": "executive/hip_tossed/sheet.png",
+          "qcGif": "_qc/gif/executive_hip_tossed.gif",
+          "pair": {
+            "role": "defender",
+            "partnerChar": "bruiser",
+            "partnerAnim": "hip_toss",
+            "defenderFlipX": true,
+            "offsets": [
+              {
+                "dx": 140,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 90,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 50,
+                "dy": -10,
+                "front": "defender"
+              },
+              {
+                "dx": 110,
+                "dy": -15,
+                "front": "defender"
+              },
+              {
+                "dx": 175,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 195,
+                "dy": 0,
+                "front": "attacker"
+              }
+            ],
+            "qcPairedGif": "_qc/paired/hip_toss_bruiser_vs_exec.gif"
+          }
+        },
+        "hip_toss_fail": {
+          "frameCount": 6,
+          "fps": 9,
+          "loop": false,
+          "files": [
+            "executive/hip_toss_fail/01.png",
+            "executive/hip_toss_fail/02.png",
+            "executive/hip_toss_fail/03.png",
+            "executive/hip_toss_fail/04.png",
+            "executive/hip_toss_fail/05.png",
+            "executive/hip_toss_fail/06.png"
+          ],
+          "sheet": "executive/hip_toss_fail/sheet.png",
+          "qcGif": "_qc/gif/executive_hip_toss_fail.gif",
+          "pair": {
+            "role": "attacker",
+            "partnerChar": "bruiser",
+            "partnerAnim": "hip_toss_sprawl",
+            "defenderFlipX": true,
+            "offsets": [
+              {
+                "dx": 140,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 105,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 135,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 165,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 180,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 185,
+                "dy": 0,
+                "front": "attacker"
+              }
+            ],
+            "qcPairedGif": "_qc/paired/hip_toss_fail_exec_vs_bruiser.gif"
+          }
+        },
+        "hip_toss_sprawl": {
+          "frameCount": 6,
+          "fps": 9,
+          "loop": false,
+          "files": [
+            "executive/hip_toss_sprawl/01.png",
+            "executive/hip_toss_sprawl/02.png",
+            "executive/hip_toss_sprawl/03.png",
+            "executive/hip_toss_sprawl/04.png",
+            "executive/hip_toss_sprawl/05.png",
+            "executive/hip_toss_sprawl/06.png"
+          ],
+          "sheet": "executive/hip_toss_sprawl/sheet.png",
+          "qcGif": "_qc/gif/executive_hip_toss_sprawl.gif",
+          "pair": {
+            "role": "defender",
+            "partnerChar": "bruiser",
+            "partnerAnim": "hip_toss_fail",
+            "defenderFlipX": true,
+            "offsets": [
+              {
+                "dx": 140,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 105,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 135,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 165,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 180,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 185,
+                "dy": 0,
+                "front": "attacker"
+              }
+            ],
+            "qcPairedGif": "_qc/paired/hip_toss_fail_bruiser_vs_exec.gif"
+          }
+        },
+        "block_high": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "executive/block_high/01.png",
+            "executive/block_high/02.png",
+            "executive/block_high/03.png",
+            "executive/block_high/04.png",
+            "executive/block_high/05.png",
+            "executive/block_high/06.png"
+          ],
+          "sheet": "executive/block_high/sheet.png",
+          "qcGif": "_qc/gif/executive_block_high.gif"
+        },
+        "block_low": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "executive/block_low/01.png",
+            "executive/block_low/02.png",
+            "executive/block_low/03.png",
+            "executive/block_low/04.png",
+            "executive/block_low/05.png",
+            "executive/block_low/06.png"
+          ],
+          "sheet": "executive/block_low/sheet.png",
+          "qcGif": "_qc/gif/executive_block_low.gif"
+        },
+        "get_up": {
+          "frameCount": 6,
+          "fps": 8,
+          "loop": false,
+          "files": [
+            "executive/get_up/01.png",
+            "executive/get_up/02.png",
+            "executive/get_up/03.png",
+            "executive/get_up/04.png",
+            "executive/get_up/05.png",
+            "executive/get_up/06.png"
+          ],
+          "sheet": "executive/get_up/sheet.png",
+          "qcGif": "_qc/gif/executive_get_up.gif"
+        },
+        "parry": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "executive/parry/01.png",
+            "executive/parry/02.png",
+            "executive/parry/03.png",
+            "executive/parry/04.png",
+            "executive/parry/05.png",
+            "executive/parry/06.png"
+          ],
+          "sheet": "executive/parry/sheet.png",
+          "qcGif": "_qc/gif/executive_parry.gif"
+        },
+        "parried_stagger": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "executive/parried_stagger/01.png",
+            "executive/parried_stagger/02.png",
+            "executive/parried_stagger/03.png",
+            "executive/parried_stagger/04.png",
+            "executive/parried_stagger/05.png",
+            "executive/parried_stagger/06.png"
+          ],
+          "sheet": "executive/parried_stagger/sheet.png",
+          "qcGif": "_qc/gif/executive_parried_stagger.gif"
+        },
+        "hit_head_light": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "executive/hit_head_light/01.png",
+            "executive/hit_head_light/02.png",
+            "executive/hit_head_light/03.png",
+            "executive/hit_head_light/04.png",
+            "executive/hit_head_light/05.png",
+            "executive/hit_head_light/06.png"
+          ],
+          "sheet": "executive/hit_head_light/sheet.png",
+          "qcGif": "_qc/gif/executive_hit_head_light.gif"
+        },
+        "hit_head_heavy": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "executive/hit_head_heavy/01.png",
+            "executive/hit_head_heavy/02.png",
+            "executive/hit_head_heavy/03.png",
+            "executive/hit_head_heavy/04.png",
+            "executive/hit_head_heavy/05.png",
+            "executive/hit_head_heavy/06.png"
+          ],
+          "sheet": "executive/hit_head_heavy/sheet.png",
+          "qcGif": "_qc/gif/executive_hit_head_heavy.gif"
+        },
+        "hit_body_light": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "executive/hit_body_light/01.png",
+            "executive/hit_body_light/02.png",
+            "executive/hit_body_light/03.png",
+            "executive/hit_body_light/04.png",
+            "executive/hit_body_light/05.png",
+            "executive/hit_body_light/06.png"
+          ],
+          "sheet": "executive/hit_body_light/sheet.png",
+          "qcGif": "_qc/gif/executive_hit_body_light.gif"
+        },
+        "hit_body_heavy": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "executive/hit_body_heavy/01.png",
+            "executive/hit_body_heavy/02.png",
+            "executive/hit_body_heavy/03.png",
+            "executive/hit_body_heavy/04.png",
+            "executive/hit_body_heavy/05.png",
+            "executive/hit_body_heavy/06.png"
+          ],
+          "sheet": "executive/hit_body_heavy/sheet.png",
+          "qcGif": "_qc/gif/executive_hit_body_heavy.gif"
+        },
+        "hit_leg_L_light": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "executive/hit_leg_L_light/01.png",
+            "executive/hit_leg_L_light/02.png",
+            "executive/hit_leg_L_light/03.png",
+            "executive/hit_leg_L_light/04.png",
+            "executive/hit_leg_L_light/05.png",
+            "executive/hit_leg_L_light/06.png"
+          ],
+          "sheet": "executive/hit_leg_L_light/sheet.png",
+          "qcGif": "_qc/gif/executive_hit_leg_L_light.gif"
+        },
+        "hit_leg_L_heavy": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "executive/hit_leg_L_heavy/01.png",
+            "executive/hit_leg_L_heavy/02.png",
+            "executive/hit_leg_L_heavy/03.png",
+            "executive/hit_leg_L_heavy/04.png",
+            "executive/hit_leg_L_heavy/05.png",
+            "executive/hit_leg_L_heavy/06.png"
+          ],
+          "sheet": "executive/hit_leg_L_heavy/sheet.png",
+          "qcGif": "_qc/gif/executive_hit_leg_L_heavy.gif"
+        },
+        "hit_leg_R_light": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "executive/hit_leg_R_light/01.png",
+            "executive/hit_leg_R_light/02.png",
+            "executive/hit_leg_R_light/03.png",
+            "executive/hit_leg_R_light/04.png",
+            "executive/hit_leg_R_light/05.png",
+            "executive/hit_leg_R_light/06.png"
+          ],
+          "sheet": "executive/hit_leg_R_light/sheet.png",
+          "qcGif": "_qc/gif/executive_hit_leg_R_light.gif"
+        },
+        "hit_leg_R_heavy": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "executive/hit_leg_R_heavy/01.png",
+            "executive/hit_leg_R_heavy/02.png",
+            "executive/hit_leg_R_heavy/03.png",
+            "executive/hit_leg_R_heavy/04.png",
+            "executive/hit_leg_R_heavy/05.png",
+            "executive/hit_leg_R_heavy/06.png"
+          ],
+          "sheet": "executive/hit_leg_R_heavy/sheet.png",
+          "qcGif": "_qc/gif/executive_hit_leg_R_heavy.gif"
+        },
+        "hit_arm_L_light": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "executive/hit_arm_L_light/01.png",
+            "executive/hit_arm_L_light/02.png",
+            "executive/hit_arm_L_light/03.png",
+            "executive/hit_arm_L_light/04.png",
+            "executive/hit_arm_L_light/05.png",
+            "executive/hit_arm_L_light/06.png"
+          ],
+          "sheet": "executive/hit_arm_L_light/sheet.png",
+          "qcGif": "_qc/gif/executive_hit_arm_L_light.gif"
+        },
+        "hit_arm_L_heavy": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "executive/hit_arm_L_heavy/01.png",
+            "executive/hit_arm_L_heavy/02.png",
+            "executive/hit_arm_L_heavy/03.png",
+            "executive/hit_arm_L_heavy/04.png",
+            "executive/hit_arm_L_heavy/05.png",
+            "executive/hit_arm_L_heavy/06.png"
+          ],
+          "sheet": "executive/hit_arm_L_heavy/sheet.png",
+          "qcGif": "_qc/gif/executive_hit_arm_L_heavy.gif"
+        },
+        "hit_arm_R_light": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "executive/hit_arm_R_light/01.png",
+            "executive/hit_arm_R_light/02.png",
+            "executive/hit_arm_R_light/03.png",
+            "executive/hit_arm_R_light/04.png",
+            "executive/hit_arm_R_light/05.png",
+            "executive/hit_arm_R_light/06.png"
+          ],
+          "sheet": "executive/hit_arm_R_light/sheet.png",
+          "qcGif": "_qc/gif/executive_hit_arm_R_light.gif"
+        },
+        "hit_arm_R_heavy": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "executive/hit_arm_R_heavy/01.png",
+            "executive/hit_arm_R_heavy/02.png",
+            "executive/hit_arm_R_heavy/03.png",
+            "executive/hit_arm_R_heavy/04.png",
+            "executive/hit_arm_R_heavy/05.png",
+            "executive/hit_arm_R_heavy/06.png"
+          ],
+          "sheet": "executive/hit_arm_R_heavy/sheet.png",
+          "qcGif": "_qc/gif/executive_hit_arm_R_heavy.gif"
+        },
+        "limp_walk": {
+          "frameCount": 6,
+          "fps": 8,
+          "loop": true,
+          "files": [
+            "executive/limp_walk/01.png",
+            "executive/limp_walk/02.png",
+            "executive/limp_walk/03.png",
+            "executive/limp_walk/04.png",
+            "executive/limp_walk/05.png",
+            "executive/limp_walk/06.png"
+          ],
+          "sheet": "executive/limp_walk/sheet.png",
+          "qcGif": "_qc/gif/executive_limp_walk.gif"
+        },
+        "dazed_idle": {
+          "frameCount": 6,
+          "fps": 6,
+          "loop": true,
+          "files": [
+            "executive/dazed_idle/01.png",
+            "executive/dazed_idle/02.png",
+            "executive/dazed_idle/03.png",
+            "executive/dazed_idle/04.png",
+            "executive/dazed_idle/05.png",
+            "executive/dazed_idle/06.png"
+          ],
+          "sheet": "executive/dazed_idle/sheet.png",
+          "qcGif": "_qc/gif/executive_dazed_idle.gif"
+        }
+      },
+      "missing": []
+    },
+    "bruiser": {
+      "conceptRef": "models/bruiser-v2.jpg",
+      "animations": {
+        "tackle_shoot": {
+          "frameCount": 6,
+          "fps": 9,
+          "loop": false,
+          "files": [
+            "bruiser/tackle_shoot/01.png",
+            "bruiser/tackle_shoot/02.png",
+            "bruiser/tackle_shoot/03.png",
+            "bruiser/tackle_shoot/04.png",
+            "bruiser/tackle_shoot/05.png",
+            "bruiser/tackle_shoot/06.png"
+          ],
+          "sheet": "bruiser/tackle_shoot/sheet.png",
+          "qcGif": "_qc/gif/bruiser_tackle_shoot.gif",
+          "pair": {
+            "role": "attacker",
+            "partnerChar": "executive",
+            "partnerAnim": "tackled_takedown",
+            "defenderFlipX": true,
+            "offsets": [
+              {
+                "dx": 180,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 135,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 100,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 120,
+                "dy": -10,
+                "front": "defender"
+              },
+              {
+                "dx": 170,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 200,
+                "dy": 0,
+                "front": "attacker"
+              }
+            ],
+            "qcPairedGif": "_qc/paired/tackle_bruiser_vs_exec.gif"
+          }
+        },
+        "tackled_takedown": {
+          "frameCount": 6,
+          "fps": 9,
+          "loop": false,
+          "files": [
+            "bruiser/tackled_takedown/01.png",
+            "bruiser/tackled_takedown/02.png",
+            "bruiser/tackled_takedown/03.png",
+            "bruiser/tackled_takedown/04.png",
+            "bruiser/tackled_takedown/05.png",
+            "bruiser/tackled_takedown/06.png"
+          ],
+          "sheet": "bruiser/tackled_takedown/sheet.png",
+          "qcGif": "_qc/gif/bruiser_tackled_takedown.gif",
+          "pair": {
+            "role": "defender",
+            "partnerChar": "executive",
+            "partnerAnim": "tackle_shoot",
+            "defenderFlipX": true,
+            "offsets": [
+              {
+                "dx": 170,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 130,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 95,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 115,
+                "dy": -10,
+                "front": "defender"
+              },
+              {
+                "dx": 165,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 195,
+                "dy": 0,
+                "front": "attacker"
+              }
+            ],
+            "qcPairedGif": "_qc/paired/tackle_exec_vs_bruiser.gif"
+          }
+        },
+        "hip_toss": {
+          "frameCount": 6,
+          "fps": 9,
+          "loop": false,
+          "files": [
+            "bruiser/hip_toss/01.png",
+            "bruiser/hip_toss/02.png",
+            "bruiser/hip_toss/03.png",
+            "bruiser/hip_toss/04.png",
+            "bruiser/hip_toss/05.png",
+            "bruiser/hip_toss/06.png"
+          ],
+          "sheet": "bruiser/hip_toss/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hip_toss.gif",
+          "pair": {
+            "role": "attacker",
+            "partnerChar": "executive",
+            "partnerAnim": "hip_tossed",
+            "defenderFlipX": true,
+            "offsets": [
+              {
+                "dx": 140,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 90,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 50,
+                "dy": -10,
+                "front": "defender"
+              },
+              {
+                "dx": 110,
+                "dy": -15,
+                "front": "defender"
+              },
+              {
+                "dx": 175,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 195,
+                "dy": 0,
+                "front": "attacker"
+              }
+            ],
+            "qcPairedGif": "_qc/paired/hip_toss_bruiser_vs_exec.gif"
+          }
+        },
+        "hip_tossed": {
+          "frameCount": 6,
+          "fps": 9,
+          "loop": false,
+          "files": [
+            "bruiser/hip_tossed/01.png",
+            "bruiser/hip_tossed/02.png",
+            "bruiser/hip_tossed/03.png",
+            "bruiser/hip_tossed/04.png",
+            "bruiser/hip_tossed/05.png",
+            "bruiser/hip_tossed/06.png"
+          ],
+          "sheet": "bruiser/hip_tossed/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hip_tossed.gif",
+          "pair": {
+            "role": "defender",
+            "partnerChar": "executive",
+            "partnerAnim": "hip_toss",
+            "defenderFlipX": true,
+            "offsets": [
+              {
+                "dx": 140,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 90,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 50,
+                "dy": -10,
+                "front": "defender"
+              },
+              {
+                "dx": 110,
+                "dy": -15,
+                "front": "defender"
+              },
+              {
+                "dx": 175,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 195,
+                "dy": 0,
+                "front": "attacker"
+              }
+            ],
+            "qcPairedGif": "_qc/paired/hip_toss_exec_vs_bruiser.gif"
+          }
+        },
+        "hip_toss_fail": {
+          "frameCount": 6,
+          "fps": 9,
+          "loop": false,
+          "files": [
+            "bruiser/hip_toss_fail/01.png",
+            "bruiser/hip_toss_fail/02.png",
+            "bruiser/hip_toss_fail/03.png",
+            "bruiser/hip_toss_fail/04.png",
+            "bruiser/hip_toss_fail/05.png",
+            "bruiser/hip_toss_fail/06.png"
+          ],
+          "sheet": "bruiser/hip_toss_fail/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hip_toss_fail.gif",
+          "pair": {
+            "role": "attacker",
+            "partnerChar": "executive",
+            "partnerAnim": "hip_toss_sprawl",
+            "defenderFlipX": true,
+            "offsets": [
+              {
+                "dx": 140,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 105,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 135,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 165,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 180,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 185,
+                "dy": 0,
+                "front": "attacker"
+              }
+            ],
+            "qcPairedGif": "_qc/paired/hip_toss_fail_bruiser_vs_exec.gif"
+          }
+        },
+        "hip_toss_sprawl": {
+          "frameCount": 6,
+          "fps": 9,
+          "loop": false,
+          "files": [
+            "bruiser/hip_toss_sprawl/01.png",
+            "bruiser/hip_toss_sprawl/02.png",
+            "bruiser/hip_toss_sprawl/03.png",
+            "bruiser/hip_toss_sprawl/04.png",
+            "bruiser/hip_toss_sprawl/05.png",
+            "bruiser/hip_toss_sprawl/06.png"
+          ],
+          "sheet": "bruiser/hip_toss_sprawl/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hip_toss_sprawl.gif",
+          "pair": {
+            "role": "defender",
+            "partnerChar": "executive",
+            "partnerAnim": "hip_toss_fail",
+            "defenderFlipX": true,
+            "offsets": [
+              {
+                "dx": 140,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 105,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 135,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 165,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 180,
+                "dy": 0,
+                "front": "attacker"
+              },
+              {
+                "dx": 185,
+                "dy": 0,
+                "front": "attacker"
+              }
+            ],
+            "qcPairedGif": "_qc/paired/hip_toss_fail_exec_vs_bruiser.gif"
+          }
+        },
+        "block_high": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "bruiser/block_high/01.png",
+            "bruiser/block_high/02.png",
+            "bruiser/block_high/03.png",
+            "bruiser/block_high/04.png",
+            "bruiser/block_high/05.png",
+            "bruiser/block_high/06.png"
+          ],
+          "sheet": "bruiser/block_high/sheet.png",
+          "qcGif": "_qc/gif/bruiser_block_high.gif"
+        },
+        "block_low": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "bruiser/block_low/01.png",
+            "bruiser/block_low/02.png",
+            "bruiser/block_low/03.png",
+            "bruiser/block_low/04.png",
+            "bruiser/block_low/05.png",
+            "bruiser/block_low/06.png"
+          ],
+          "sheet": "bruiser/block_low/sheet.png",
+          "qcGif": "_qc/gif/bruiser_block_low.gif"
+        },
+        "parry": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "bruiser/parry/01.png",
+            "bruiser/parry/02.png",
+            "bruiser/parry/03.png",
+            "bruiser/parry/04.png",
+            "bruiser/parry/05.png",
+            "bruiser/parry/06.png"
+          ],
+          "sheet": "bruiser/parry/sheet.png",
+          "qcGif": "_qc/gif/bruiser_parry.gif"
+        },
+        "parried_stagger": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "bruiser/parried_stagger/01.png",
+            "bruiser/parried_stagger/02.png",
+            "bruiser/parried_stagger/03.png",
+            "bruiser/parried_stagger/04.png",
+            "bruiser/parried_stagger/05.png",
+            "bruiser/parried_stagger/06.png"
+          ],
+          "sheet": "bruiser/parried_stagger/sheet.png",
+          "qcGif": "_qc/gif/bruiser_parried_stagger.gif"
+        },
+        "get_up": {
+          "frameCount": 6,
+          "fps": 8,
+          "loop": false,
+          "files": [
+            "bruiser/get_up/01.png",
+            "bruiser/get_up/02.png",
+            "bruiser/get_up/03.png",
+            "bruiser/get_up/04.png",
+            "bruiser/get_up/05.png",
+            "bruiser/get_up/06.png"
+          ],
+          "sheet": "bruiser/get_up/sheet.png",
+          "qcGif": "_qc/gif/bruiser_get_up.gif"
+        },
+        "hit_head_light": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "bruiser/hit_head_light/01.png",
+            "bruiser/hit_head_light/02.png",
+            "bruiser/hit_head_light/03.png",
+            "bruiser/hit_head_light/04.png",
+            "bruiser/hit_head_light/05.png",
+            "bruiser/hit_head_light/06.png"
+          ],
+          "sheet": "bruiser/hit_head_light/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hit_head_light.gif"
+        },
+        "hit_head_heavy": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "bruiser/hit_head_heavy/01.png",
+            "bruiser/hit_head_heavy/02.png",
+            "bruiser/hit_head_heavy/03.png",
+            "bruiser/hit_head_heavy/04.png",
+            "bruiser/hit_head_heavy/05.png",
+            "bruiser/hit_head_heavy/06.png"
+          ],
+          "sheet": "bruiser/hit_head_heavy/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hit_head_heavy.gif"
+        },
+        "hit_body_light": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "bruiser/hit_body_light/01.png",
+            "bruiser/hit_body_light/02.png",
+            "bruiser/hit_body_light/03.png",
+            "bruiser/hit_body_light/04.png",
+            "bruiser/hit_body_light/05.png",
+            "bruiser/hit_body_light/06.png"
+          ],
+          "sheet": "bruiser/hit_body_light/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hit_body_light.gif"
+        },
+        "hit_body_heavy": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "bruiser/hit_body_heavy/01.png",
+            "bruiser/hit_body_heavy/02.png",
+            "bruiser/hit_body_heavy/03.png",
+            "bruiser/hit_body_heavy/04.png",
+            "bruiser/hit_body_heavy/05.png",
+            "bruiser/hit_body_heavy/06.png"
+          ],
+          "sheet": "bruiser/hit_body_heavy/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hit_body_heavy.gif"
+        },
+        "hit_leg_L_light": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "bruiser/hit_leg_L_light/01.png",
+            "bruiser/hit_leg_L_light/02.png",
+            "bruiser/hit_leg_L_light/03.png",
+            "bruiser/hit_leg_L_light/04.png",
+            "bruiser/hit_leg_L_light/05.png",
+            "bruiser/hit_leg_L_light/06.png"
+          ],
+          "sheet": "bruiser/hit_leg_L_light/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hit_leg_L_light.gif"
+        },
+        "hit_leg_L_heavy": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "bruiser/hit_leg_L_heavy/01.png",
+            "bruiser/hit_leg_L_heavy/02.png",
+            "bruiser/hit_leg_L_heavy/03.png",
+            "bruiser/hit_leg_L_heavy/04.png",
+            "bruiser/hit_leg_L_heavy/05.png",
+            "bruiser/hit_leg_L_heavy/06.png"
+          ],
+          "sheet": "bruiser/hit_leg_L_heavy/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hit_leg_L_heavy.gif"
+        },
+        "hit_leg_R_light": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "bruiser/hit_leg_R_light/01.png",
+            "bruiser/hit_leg_R_light/02.png",
+            "bruiser/hit_leg_R_light/03.png",
+            "bruiser/hit_leg_R_light/04.png",
+            "bruiser/hit_leg_R_light/05.png",
+            "bruiser/hit_leg_R_light/06.png"
+          ],
+          "sheet": "bruiser/hit_leg_R_light/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hit_leg_R_light.gif"
+        },
+        "hit_leg_R_heavy": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "bruiser/hit_leg_R_heavy/01.png",
+            "bruiser/hit_leg_R_heavy/02.png",
+            "bruiser/hit_leg_R_heavy/03.png",
+            "bruiser/hit_leg_R_heavy/04.png",
+            "bruiser/hit_leg_R_heavy/05.png",
+            "bruiser/hit_leg_R_heavy/06.png"
+          ],
+          "sheet": "bruiser/hit_leg_R_heavy/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hit_leg_R_heavy.gif"
+        },
+        "hit_arm_L_light": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "bruiser/hit_arm_L_light/01.png",
+            "bruiser/hit_arm_L_light/02.png",
+            "bruiser/hit_arm_L_light/03.png",
+            "bruiser/hit_arm_L_light/04.png",
+            "bruiser/hit_arm_L_light/05.png",
+            "bruiser/hit_arm_L_light/06.png"
+          ],
+          "sheet": "bruiser/hit_arm_L_light/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hit_arm_L_light.gif"
+        },
+        "hit_arm_L_heavy": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "bruiser/hit_arm_L_heavy/01.png",
+            "bruiser/hit_arm_L_heavy/02.png",
+            "bruiser/hit_arm_L_heavy/03.png",
+            "bruiser/hit_arm_L_heavy/04.png",
+            "bruiser/hit_arm_L_heavy/05.png",
+            "bruiser/hit_arm_L_heavy/06.png"
+          ],
+          "sheet": "bruiser/hit_arm_L_heavy/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hit_arm_L_heavy.gif"
+        },
+        "hit_arm_R_light": {
+          "frameCount": 6,
+          "fps": 12,
+          "loop": false,
+          "files": [
+            "bruiser/hit_arm_R_light/01.png",
+            "bruiser/hit_arm_R_light/02.png",
+            "bruiser/hit_arm_R_light/03.png",
+            "bruiser/hit_arm_R_light/04.png",
+            "bruiser/hit_arm_R_light/05.png",
+            "bruiser/hit_arm_R_light/06.png"
+          ],
+          "sheet": "bruiser/hit_arm_R_light/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hit_arm_R_light.gif"
+        },
+        "hit_arm_R_heavy": {
+          "frameCount": 6,
+          "fps": 10,
+          "loop": false,
+          "files": [
+            "bruiser/hit_arm_R_heavy/01.png",
+            "bruiser/hit_arm_R_heavy/02.png",
+            "bruiser/hit_arm_R_heavy/03.png",
+            "bruiser/hit_arm_R_heavy/04.png",
+            "bruiser/hit_arm_R_heavy/05.png",
+            "bruiser/hit_arm_R_heavy/06.png"
+          ],
+          "sheet": "bruiser/hit_arm_R_heavy/sheet.png",
+          "qcGif": "_qc/gif/bruiser_hit_arm_R_heavy.gif"
+        },
+        "limp_walk": {
+          "frameCount": 6,
+          "fps": 8,
+          "loop": true,
+          "files": [
+            "bruiser/limp_walk/01.png",
+            "bruiser/limp_walk/02.png",
+            "bruiser/limp_walk/03.png",
+            "bruiser/limp_walk/04.png",
+            "bruiser/limp_walk/05.png",
+            "bruiser/limp_walk/06.png"
+          ],
+          "sheet": "bruiser/limp_walk/sheet.png",
+          "qcGif": "_qc/gif/bruiser_limp_walk.gif"
+        },
+        "dazed_idle": {
+          "frameCount": 6,
+          "fps": 6,
+          "loop": true,
+          "files": [
+            "bruiser/dazed_idle/01.png",
+            "bruiser/dazed_idle/02.png",
+            "bruiser/dazed_idle/03.png",
+            "bruiser/dazed_idle/04.png",
+            "bruiser/dazed_idle/05.png",
+            "bruiser/dazed_idle/06.png"
+          ],
+          "sheet": "bruiser/dazed_idle/sheet.png",
+          "qcGif": "_qc/gif/bruiser_dazed_idle.gif"
+        }
+      },
+      "missing": []
+    }
+  },
+  "qc": {
+    "contactSheets": {
+      "executiveCore": "_qc/contact_executive_1_core.jpg",
+      "executiveHits": "_qc/contact_executive_2_hits.jpg",
+      "bruiserCore": "_qc/contact_bruiser_1_core.jpg",
+      "bruiserHits": "_qc/contact_bruiser_2_hits.jpg"
+    },
+    "gifDir": "_qc/gif/",
+    "pairedGifDir": "_qc/paired/"
+  },
+  "notes": "COMPLETE v3 sprite set (50/50 anims, 300/300 frames). All frames 400x360 RGBA, feet anchored at (200, 340), uniform per-anim scaling with 8px safe edge margin (0 edge hits <6px across all 300 frames). Total image generations across all 3 batches: 72 (Batch 1: 24, Batch 2: 24, Batch 3: 24).",
+  "summary": {
+    "completedAnims": 50,
+    "completedFrames": 300,
+    "executiveAnims": 25,
+    "executiveFrames": 150,
+    "bruiserAnims": 25,
+    "bruiserFrames": 150,
+    "remainingAnims": 0,
+    "totalGenerations": 72
+  }
+}

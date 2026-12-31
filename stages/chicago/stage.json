@@ -1,0 +1,281 @@
+{
+  "id": "chicago",
+  "name": "Chicago Street at Night",
+  "screen": {
+    "width": 1280,
+    "height": 720
+  },
+  "groundY": 612,
+  "camera": {
+    "follow": 0.22,
+    "maxPan": 70,
+    "smoothing": 4,
+    "heavyZoom": 0.025,
+    "knockdownZoom": 0.04,
+    "koZoom": 0.055
+  },
+  "layers": [
+    {
+      "id": "sky_buildings",
+      "placeholder": "sky",
+      "image": "sky_buildings.png",
+      "width": 1600,
+      "height": 720,
+      "x": 640,
+      "y": 620,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "parallax": 0.08,
+      "depth": 0
+    },
+    {
+      "id": "storefronts",
+      "placeholder": "storefronts",
+      "image": "storefronts.png",
+      "width": 1600,
+      "height": 300,
+      "x": 640,
+      "y": 535,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "parallax": 0.3,
+      "depth": 1
+    },
+    {
+      "id": "ground",
+      "placeholder": "ground",
+      "image": "ground.png",
+      "width": 1600,
+      "height": 200,
+      "x": 640,
+      "y": 720,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "parallax": 1,
+      "depth": 2
+    },
+    {
+      "id": "parked_cars",
+      "placeholder": "cars",
+      "image": "parked_cars.png",
+      "width": 1600,
+      "height": 190,
+      "x": 640,
+      "y": 548,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "parallax": 0.55,
+      "depth": 3
+    },
+    {
+      "id": "crowd_back",
+      "type": "crowd",
+      "parallax": 0.72,
+      "depth": 4,
+      "y": 552,
+      "count": 19,
+      "scale": 0.72,
+      "tint": "4c556b",
+      "spacing": 78,
+      "sprite": {
+        "frameWidth": 128,
+        "frameHeight": 192,
+        "anchor": [
+          0.5,
+          1
+        ],
+        "variants": [
+          {
+            "idle": [
+              "crowd/back_a_idle_01.png",
+              "crowd/back_a_idle_02.png",
+              "crowd/back_a_idle_03.png",
+              "crowd/back_a_idle_04.png"
+            ],
+            "react": [
+              "crowd/back_a_react_01.png",
+              "crowd/back_a_react_02.png",
+              "crowd/back_a_react_03.png",
+              "crowd/back_a_react_04.png"
+            ]
+          }
+        ],
+        "fps": 6
+      }
+    },
+    {
+      "id": "crowd_front",
+      "type": "crowd",
+      "parallax": 0.86,
+      "depth": 5,
+      "y": 575,
+      "count": 13,
+      "scale": 0.9,
+      "gapCenter": 430,
+      "spacing": 105,
+      "sprite": {
+        "frameWidth": 128,
+        "frameHeight": 192,
+        "anchor": [
+          0.5,
+          1
+        ],
+        "variants": [
+          {
+            "idle": [
+              "crowd/front_a_idle_01.png",
+              "crowd/front_a_idle_02.png",
+              "crowd/front_a_idle_03.png",
+              "crowd/front_a_idle_04.png"
+            ],
+            "react": [
+              "crowd/front_a_react_01.png",
+              "crowd/front_a_react_02.png",
+              "crowd/front_a_react_03.png",
+              "crowd/front_a_react_04.png"
+            ]
+          }
+        ],
+        "fps": 6
+      }
+    },
+    {
+      "id": "headlights",
+      "type": "lights",
+      "image": "headlights.png",
+      "width": 1600,
+      "height": 720,
+      "x": 640,
+      "y": 720,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "parallax": 0.8,
+      "depth": 12,
+      "blend": "add",
+      "alpha": 0.55,
+      "cones": [
+        {
+          "x": 250,
+          "y": 515,
+          "angle": 0.16,
+          "length": 780,
+          "spread": 0.23,
+          "color": "#ffe8bd",
+          "alpha": 0.42
+        },
+        {
+          "x": 1030,
+          "y": 512,
+          "angle": 3,
+          "length": 760,
+          "spread": 0.23,
+          "color": "#d9e9ff",
+          "alpha": 0.36
+        }
+      ]
+    },
+    {
+      "id": "foreground",
+      "placeholder": "foreground",
+      "image": "foreground.png",
+      "width": 1760,
+      "height": 160,
+      "x": 640,
+      "y": 720,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "parallax": 1.25,
+      "depth": 22
+    }
+  ],
+  "reflection": {
+    "enabled": true,
+    "alpha": 0.2,
+    "scaleY": 0.32,
+    "depth": 8
+  },
+  "haze": {
+    "enabled": true,
+    "count": 10,
+    "alpha": 0.09,
+    "color": "#9fb4d8",
+    "depth": 6
+  },
+  "steam": [
+    {
+      "x": 360,
+      "y": 578
+    },
+    {
+      "x": 930,
+      "y": 582
+    }
+  ],
+  "rain": {
+    "enabled": true,
+    "count": 90,
+    "alpha": 0.22,
+    "color": "#b8cce8",
+    "depth": 21
+  },
+  "crowdReaction": {
+    "waveSpeed": 1100,
+    "duration": 0.9,
+    "koDuration": 2.2,
+    "sound": "crowd_ooh"
+  },
+  "thrown": {
+    "enabled": true,
+    "firstDelay": 5,
+    "interval": [
+      7,
+      12
+    ],
+    "maxActive": 2,
+    "flightTime": 1.7,
+    "arcHeight": 150,
+    "shadowAlpha": 0.3,
+    "objects": [
+      {
+        "id": "trash",
+        "image": "objects/trash.png",
+        "width": 34,
+        "height": 34,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "damage": 2,
+        "spin": 9,
+        "sound": "hit_body",
+        "color": "#9a8b72"
+      },
+      {
+        "id": "water_bottle",
+        "image": "objects/water_bottle.png",
+        "width": 18,
+        "height": 38,
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "damage": 1.5,
+        "spin": 13,
+        "sound": "hit_body",
+        "color": "#8ecae6"
+      }
+    ]
+  }
+}

@@ -134,5 +134,11 @@
     root.addEventListener(ev, function () { ensure(); }, { passive: true });
   });
 
+  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
+    root.addEventListener(ev, function once() {
+      root.removeEventListener(ev, once);
+      if (!samples.crowd_ooh) loadSample('crowd_ooh', 'audio/crowd_ooh.mp3').catch(function () {});
+    });
+  });
   root.SFX = { play: play, loadSample: loadSample, setEnabled: function (v) { enabled = !!v; }, names: function () { return Object.keys(synth); }, _ctx: function () { return ctx; } };
 })(typeof window !== 'undefined' ? window : globalThis);

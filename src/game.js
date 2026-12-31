@@ -3,8 +3,10 @@
   'use strict';
   var L = window.SFLogic;
   var ST = window.SFStyles;
+  var C = window.SFCombat;
   var W = 1280, H = 720, GROUND = 612;
-  var FONT = 'Arial Black, Arial, sans-serif';
+  var FONT = 'Arial, Helvetica, sans-serif';
+  // Text weight is set below for a cleaner HUD.
   // Items 5 (weapons, bleeding, quick rag) and 6 (gun last stand, crowd fatality) are ON HOLD.
   var FEATURES = { weapons: false, gun: false };
 
@@ -63,6 +65,7 @@
       ['left', 'right', 'up', 'down', 'S', 'T', 'X', 'O', 'l2', 'r1', 'start'].forEach(function (k2) { if (TT[k2]) s[k2] = true; });
       if (s.l2 && TT.active) { if (TT.up) s.target = -1; else if (TT.down) s.target = 1; }
     }
+    if (player === 0 && TT && TT.active && TT.l1) s.l1 = true;
     s.padName = pad ? pad.id : null;
     var p = this.prev[player];
     s.pressed = {};
@@ -82,7 +85,8 @@
     jarhead: { name: 'The Jarhead', skin: 0xd2a07a, top: 0x4f5a32, sleeve: 0x4f5a32, pants: 0x5b5a3a, shoe: 0xb08a55, hair: 0x2a2118, bulk: 1.2, buzz: true, camo: true, boots: true, belt: 0x8a7448, angry: true },
     cornerKid: { name: 'Corner Kid', skin: 0x7a4e34, top: 0x7a4e34, sleeve: 0x7a4e34, pants: 0x8e929a, shoe: 0xf2f2f2, shoeAccent: 0x2a5bd7, sole: 0xf7f7f7, hair: 0x120e0b, bulk: 1.0, locs: true, bareChest: true, bareArms: true, belt: 0x151515 }
   };
-  var ROSTER = ['executive', 'jarhead', 'bruiser', 'cornerKid'];
+  // Fred 12/30: focus on two characters only.
+  var ROSTER = ['executive', 'bruiser'];
 
   function Fighter(scene, id, look, x, facing, human) {
     this.scene = scene;
@@ -118,6 +122,13 @@
     this.react = null; this.reactT = 0; this.sway = 0; this.down = 0;
     this.gfx = scene.add.graphics();
     this.gfx.setDepth(10);
+    this.guard = C.makeGuard(look);
+    this.status = C.makeStatus();
+    this.parry = null; this.parryPose = 0; this.parriedT = 0; this.parryRecoverT = 0;
+    this.guardBrokenT = 0; this.windLockT = 0; this.getUp = 0; this.downed = false;
+    this.pairAnim = null; this.reactAnim = null; this.grappleCd = 0; this.punishable = false;
+    this.sprite = scene.add.image(0, 0, '__DEFAULT').setVisible(false).setDepth(10);
+    this.animT = 0; this.animKey = '';
   }
 
   Fighter.prototype.stage = function (limb) { return L.limbStage(this.limbs[limb]); };
@@ -141,11 +152,15 @@
     this.buildSettings();
     this.showBanner('STREET FIGHT', 'Press Enter or Cross to start   |   Options / Esc: settings');
     this.particles = [];
+    if (window.SFStages) {
+      var qs = new URLSearchParams(window.location.search);
+      SFStages.mount(this, qs.get('stage') || 'chicago');
+    }
   };
 
   FightScene.prototype.makeTexts = function () {
     var mk = function (x, y, size, color, origin) {
-      var t = this.add.text(x, y, '', { fontFamily: FONT, fontSize: size + 'px', color: color, stroke: '#000000', strokeThickness: 4 }).setDepth(40);
+      var t = this.add.text(x, y, '', { fontFamily: FONT, fontStyle: 'bold', fontSize: size + 'px', color: color, stroke: '#000000', strokeThickness: 3 }).setDepth(40);
       if (origin) t.setOrigin(origin[0], origin[1]);
       return t;
     }.bind(this);
@@ -211,7 +226,7 @@
   };
 
   FightScene.prototype.resetMatch = function () {
-    if (this.p1) { this.p1.gfx.destroy(); this.p2.gfx.destroy(); }
+    if (this.p1) { this.p1.gfx.destroy(); this.p2.gfx.destroy(); if (this.p1.sprite) this.p1.sprite.destroy(); if (this.p2.sprite) this.p2.sprite.destroy(); }
     this.p1 = new Fighter(this, 0, 'executive', 400, 1, true);
     this.p2 = new Fighter(this, 1, 'bruiser', 880, -1, this.hotseat);
     this.fighters = [this.p1, this.p2];
@@ -222,7 +237,9 @@
       { type: 'katana', x: 740, y: GROUND - 6, taken: false }
     ] : [];
     this.bq = null;
+    this.grapple = null;
     this.gun = null;
+    if (this.stage) this.stage.reset();
     this.roundOver = false;
     this.roundOverT = 0;
     this.intro = 1.6;
@@ -253,14 +270,12 @@
       'Square: left punch    Triangle: right punch',
       'X: left kick    Circle: right kick',
       'Hold L2 + right stick up / middle / down: aim high, mid, low',
-      'Hold back to block.   R1: start a Battle Queue',
-      'R2 then a 3-button special.',
+      'Back: high block    Back + down: low block    R1: parry',
+      'L1: tackle    L1 + direction: hip toss    Down: sprawl',
+      'R2: Battle Queue.   Tap punches or kicks to get up faster.',
       '',
-      'Keyboard P1: A D move, W jump, S crouch, U I J K = Square Triangle X Circle,',
-      'Shift = L2, E = Battle Queue, Q = special',
-      'Keyboard P2: arrows, numpad 1 2 4 5, 0, 3, 6, 7, 9',
-      '',
-      'Second controller: plug in a second gamepad for 2 players.'
+      'Keyboard P1: WASD, U I J K attack, F tackle, E parry, Q Battle Queue',
+      'Keyboard P2: arrows, numpad 1 2 4 5, 7 tackle, 3 parry, 6 Battle Queue'
     ].join('\n');
     c.add(this.add.text(340, 205, body, { fontFamily: 'Arial, sans-serif', fontSize: '17px', color: '#c9d6ee', lineSpacing: 5 }));
     c.add(this.add.text(340, 520, 'About\n© 2026 FRED. All Rights Reserved.\nAnon. Patriot. Miles Christi.', { fontFamily: 'Arial, sans-serif', fontSize: '14px', color: '#6f7f9c', lineSpacing: 3 }));
@@ -284,6 +299,10 @@
       this.hitstop -= dt;
       // still read inputs so presses during hit-stop are buffered, not lost
       var b1 = this.input2.read(0), b2 = this.input2.read(1);
+      [[this.p1, b1], [this.p2, this.p2.human ? b2 : null]].forEach(function (pair) {
+        var mf = pair[0], mi = pair[1];
+        if (mi && (mf.down > 0 || mf.getUp > 0)) mf.pendingMash = (mf.pendingMash || 0) + C.mashCount(mi);
+      });
       this.bufferPress(this.p1, b1);
       if (this.p2.human) this.bufferPress(this.p2, b2);
       this.drawAll(0);
@@ -355,6 +374,8 @@
 
     if (this.gun) {
       this.updateGun(dt, inputs);
+    } else if (this.grapple) {
+      this.updateGrapple(dt, inputs);
     } else if (this.bq) {
       this.updateQueue(dt, inputs);
     } else {
@@ -408,20 +429,43 @@
     if (f.reactT > 0) f.reactT -= dt;
     if (f.style.quirks.sway) f.sway += dt;
 
+    if (f.inGrapple) return;
+    if (f.down > 0 || f.getUp > 0) {
+      var mashes = C.mashCount(inp) + (f.pendingMash || 0);
+      f.pendingMash = 0;
+      f.buffer = []; // mashing must not turn into an attack on standing up
+      C.mashGetUp(f, mashes);
+    }
     if (f.down > 0) {
       f.down -= dt;
       f.x += f.vx * dt; f.vx *= 0.92;
       f.state = 'down';
-      if (f.down <= 0) { f.state = 'idle'; f.invuln = 0.3; }
+      if (f.down <= 0) { f.state = 'getup'; f.getUp = 0.5; }
       this.clampX(f);
       return;
     }
+    if (f.getUp > 0) {
+      f.getUp -= dt;
+      f.state = 'getup';
+      if (f.getUp <= 0) { f.getUp = 0; f.state = 'idle'; f.invuln = 0.3; f.recovery = null; }
+      return;
+    }
+    if (f.inGrapple) return;
     if (f.invuln > 0) f.invuln -= dt;
+    ['parryPose', 'parriedT', 'parryRecoverT', 'guardBrokenT'].forEach(function (k) { if (f[k] > 0) f[k] -= dt; });
+    if (f.parriedT <= 0) f.punishable = false;
+    if (f.grappleCd > 0) f.grappleCd -= dt;
+    C.tickStatus(f, dt);
+    f.windLockT = f.status.windLock;
+    C.regenGuard(f.guard, dt, f.status.winded > 0);
+    if (f.parry) { f.parry.t += dt; if (f.parry.t > 0.4) f.parry = null; }
 
     if (f.stun > 0) {
       f.stun -= dt;
       f.x += f.vx * dt; f.vx *= 0.86;
       if (f.stun <= 0 && f.state === 'hit') f.state = 'idle';
+    } else if (f.attack && f.attack.grapple) {
+      this.updateGrappleMove(f, o, dt);
     } else if (f.attack) {
       this.updateAttack(f, o, dt);
       // chain cancel: buffered button during cancel window after contact
@@ -435,6 +479,28 @@
         }
       }
     } else {
+      // parry: tap R1 (hold down = low parry)
+      if (inp.pressed.r1 && !airborne && f.parryRecoverT <= 0 && f.windLockT <= 0) {
+        f.parry = { t: 0, guard: inp.down ? 'low' : 'high' };
+        f.parryPose = 0.22;
+        f.parryRecoverT = C.GUARD.parryRecover;
+        f.blocking = false;
+      }
+      // battle queue call: R2
+      if (inp.pressed.r2 && !airborne && this.exhaustT <= 0 && Math.abs(o.x - f.x) < 260 && !(o.down > 0)) {
+        f.buffer = [];
+        this.startQueue(f, o);
+        return;
+      }
+      // grapples
+      var gi = !airborne && f.grappleCd <= 0 && f.windLockT <= 0 ? C.grappleInput(inp, this.relDir(f, inp)) : null;
+      if (gi) {
+        f.buffer = [];
+        this.startGrapple(f, o, gi);
+        this.physics(f, dt); this.clampX(f);
+        return;
+      }
+      if (f.windLockT > 0) { f.buffer = []; f.blocking = false; f.state = 'hit'; this.physics(f, dt); this.clampX(f); return; }
       // buffered attack
       if (f.buffer.length && !airborne) {
         var btns = f.buffer.map(function (bb) { return bb.b; });
@@ -461,7 +527,7 @@
         f.blocking = back && !airborne;
         f.crouch = inp.down && !airborne;
         if (f.crouch) f.blockLow = true; else f.blockLow = false;
-        var spd = 250 * f.style.speed * L.moveSpeedMultiplier(f);
+        var spd = 250 * f.style.speed * L.moveSpeedMultiplier(f) * (f.status.daze > 0 ? 0.8 : 1);
         if (f.blocking || f.crouch) spd = 0;
         var mvx = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
         if (!airborne) f.vx = mvx * spd;
@@ -612,9 +678,149 @@
     if (a.t >= a.startup + a.active + a.recover) { f.attack = null; f.state = 'idle'; f.vx = 0; }
   };
 
+
+  // ---------------- Grapples: tackle takedown + hip toss ----------------
+  FightScene.prototype.startGrapple = function (f, o, kind) {
+    f.blocking = false;
+    f.vx = 0;
+    f.state = 'attack';
+    f.attack = { grapple: kind, button: kind === 'tackle' ? 'X' : 'O', moveId: kind, kind: 'grapple', t: 0, hit: false, contact: false,
+      startup: kind === 'tackle' ? C.body(f.lookKey).tackleStartup : 0.12, active: 0.1, recover: 0.45, level: 'mid', dmg: 0 };
+    f.grappleCd = 0.4;
+    if (window.SFX) SFX.play('whiff', { strength: 1 });
+  };
+
+  FightScene.prototype.updateGrappleMove = function (f, o, dt) {
+    var a = f.attack;
+    a.t += dt;
+    var speed = a.grapple === 'tackle' ? 620 : 260;
+    if (a.t < a.startup + a.active) f.x += f.facing * speed * dt;
+    this.clampX(f);
+    if (!a.hit && a.t >= a.startup && a.t <= a.startup + a.active) {
+      var dist = Math.abs(o.x - f.x);
+      var range = a.grapple === 'tackle' ? C.GR.tackleRange : C.GR.clinchRange;
+      if (dist <= range) {
+        a.hit = true;
+        this.beginPair(f, o, a.grapple);
+        return;
+      }
+    }
+    if (a.t >= a.startup + a.active + a.recover) { f.attack = null; f.state = 'idle'; }
+  };
+
+  FightScene.prototype.beginPair = function (f, o, kind) {
+    f.attack = null;
+    this.grapple = { kind: kind, att: f, def: o, t: 0, phase: 'window', result: null, struck: false };
+    f.inGrapple = true; o.inGrapple = true;
+    f.vx = 0; o.vx = 0;
+    f.facing = o.x >= f.x ? 1 : -1;
+    o.facing = -f.facing;
+  };
+
+  FightScene.prototype.endPair = function (G) {
+    G.att.inGrapple = false; G.def.inGrapple = false;
+    G.att.pairAnim = null; G.def.pairAnim = null;
+    [G.att, G.def].forEach(function (q) { q.pairFrame = null; q.pairDepth = null; q.y = GROUND; });
+    G.def.facing = G.att.x >= G.def.x ? 1 : -1;
+    this.grapple = null;
+  };
+
+  FightScene.prototype.updateGrapple = function (dt, inputs) {
+    var G = this.grapple, f = G.att, o = G.def;
+    var din = inputs[o.id] || {};
+    G.t += dt;
+    if (G.phase === 'window') {
+      // counter window before the grab locks in
+      if (din.facePressed && din.facePressed.length) G.struck = true;
+      if (din.pressed && din.pressed.l1) G.struck = true;
+      var windowLen = G.kind === 'tackle' ? C.GR.tackleCounter : C.GR.tossAttempt;
+      f.pairAnim = G.kind === 'tackle' ? 'tackle_shoot' : 'hip_toss';
+      f.pairT = 0;
+      f.pairFrame = 0;
+      if (G.t < windowLen) return;
+      var dist = Math.abs(o.x - f.x);
+      var res;
+      if (G.kind === 'tackle') {
+        res = C.resolveTackle(f.lookKey, { char: o.lookKey, dist: dist, sprawl: !!din.down, attack: o.attack || (G.struck ? {} : null), down: o.down > 0, airborne: o.y < GROUND, getUp: o.getUp > 0 });
+      } else {
+        res = C.resolveHipToss({ char: f.lookKey, limbs: f.limbs }, { char: o.lookKey, dist: dist, struck: G.struck, attack: o.attack, down: o.down > 0, airborne: o.y < GROUND, getUp: o.getUp > 0,
+         stun: o.stun, dazed: o.status.daze });
+      }
+      G.result = res;
+      G.phase = 'play';
+      G.t = 0;
+      G.baseX = f.x;
+      o.attack = null;
+      if (res.result === 'takedown' || res.result === 'success') {
+        // snap defender into place in front of attacker
+        var gap = G.kind === 'tackle' ? 70 : 64;
+        o.x = f.x + f.facing * gap;
+        this.clampX(o);
+        o.health = Math.max(0, o.health - res.damage);
+        this.say(f.look.name + (G.kind === 'tackle' ? ': TAKEDOWN' : ': HIP TOSS'), 1);
+        if (window.SFX) SFX.play('heavy', { strength: 1.2 });
+        this.shake(6);
+        if (this.stage) this.stage.react(o.x, 'knockdown');
+      } else {
+        var why = res.result === 'countered' ? 'SPRAWL!' : res.result === 'stuffed' ? 'STUFFED' : res.reason === 'too_heavy' ? 'TOO HEAVY' : res.reason === 'weak_arms' ? 'WEAK ARMS' : 'MISSED';
+        this.say(why, 0.9);
+      }
+      return;
+    }
+    // play phase: both fighters use the same clock and the attacker's manifest offsets
+    var r = G.result.result;
+    if (r === 'takedown') { f.pairAnim = 'tackle_shoot'; o.pairAnim = 'tackled_takedown'; }
+    else if (r === 'success') { f.pairAnim = 'hip_toss'; o.pairAnim = 'hip_tossed'; }
+    else if (G.kind === 'hip_toss') { f.pairAnim = 'hip_toss_fail'; o.pairAnim = 'hip_toss_sprawl'; }
+    else if (r === 'countered') { f.pairAnim = 'hip_toss_fail'; o.pairAnim = 'hip_toss_sprawl'; }
+    else { f.pairAnim = 'hit_body_light'; o.pairAnim = null; }
+    var SP = window.SFSprites;
+    var va = SP && SP.chars[f.lookKey] && SP.chars[f.lookKey].v3[f.pairAnim];
+    var vd = SP && o.pairAnim && SP.chars[o.lookKey] && SP.chars[o.lookKey].v3[o.pairAnim];
+    var pose = va && vd ? C.pairedPose(va, vd, G.t, 0.92) : null;
+    var dur = pose ? va.frames.length / va.fps : ((r === 'takedown' || r === 'success') ? 0.9 : 0.6);
+    if (pose) {
+      var placed = C.placePair(G.baseX === undefined ? f.x : G.baseX, f.facing, pose);
+      f.x = placed.ax; o.x = placed.dx;
+      o.y = GROUND + pose.dy;
+      o.facing = pose.defenderFlipX ? -f.facing : f.facing;
+      f.pairFrame = o.pairFrame = null;
+      f.pairFrame = pose.index; o.pairFrame = pose.defIndex;
+      f.pairDepth = pose.front === 'defender' ? 9 : 10;
+      o.pairDepth = pose.front === 'defender' ? 10 : 9;
+    } else if (r === 'success') {
+      var k = Math.min(1, G.t / 0.6);
+      o.x = f.x + f.facing * (64 - 154 * k);
+    }
+    f.pairT = G.t; o.pairT = G.t;
+    this.clampX(o);
+    if (G.t < dur) return;
+    if (r === 'takedown' || r === 'success') {
+      o.down = G.kind === 'tackle' ? C.GR.tackleDown : C.GR.tossDown; o.recovery = null; o.downSeen = true;
+      o.state = 'down'; o.vx = 0;
+      f.stun = 0.35;
+    } else {
+      // failed attempt: attacker is open
+      f.stun = 0.7; f.state = 'hit'; f.reactAnim = 'parried_stagger'; f.reactT = 0.7;
+    }
+    f.grappleCd = 0.6;
+    this.endPair(G);
+  };
+
   FightScene.prototype.applyHit = function (f, o, a) {
     var level = a.level || 'mid';
-    var blocked = o.blocking && o.stun <= 0 && !o.attack && o.down <= 0;
+    // parry
+    if (o.parry && o.stun <= 0 && !o.attack && o.down <= 0 && C.parryCatches(o.parry, o, level, o.status.daze > 0)) {
+      a.contact = true;
+      o.parry = null; o.parryPose = 0.3; o.state = 'block';
+      f.attack = null; f.parriedT = C.GUARD.parryStagger; f.stun = C.GUARD.parryStagger; f.state = 'hit'; f.punishable = true; f.vx = -f.facing * 60;
+      this.spark(o.x + f.facing * 30, o.y - (level === 'low' ? 50 : 140), 0xffffff);
+      this.hitstop = 0.09;
+      this.say('PARRY!', 0.8);
+      if (window.SFX) SFX.play('block', { strength: 1.3 });
+      return;
+    }
+    var blocked = o.blocking && o.stun <= 0 && !o.attack && o.down <= 0 && !(o.guardBrokenT > 0) && !(o.parriedT > 0);
     if (blocked) {
       // crouch block stops lows; standing block stops high/mid. Low attacks beat standing block less? keep simple: crouch block needed for low.
       if (level === 'low' && !o.crouch) blocked = false;
@@ -624,32 +830,58 @@
     var dmg = a.dmg;
     var limbDmg = a.limb;
     var strength = Math.max(0.4, Math.min(1.4, dmg / 9));
-    var limb = L.targetLimb(level, a.button);
-    if (level === 'high') limb = a.kind === 'kick' ? L.targetLimb('high', a.button) : 'head';
+    var moveId = a.special ? 'special:' + a.special.name : a.moveId;
+    var zone = C.resolveZone({ kind: a.kind, button: a.button }, level, a.button, o);
+    var stren = C.isHeavy({ dmg: a.dmg, special: !!a.special }, o, zone) ? 'heavy' : 'light';
+    var row = C.lookupReaction(f.lookKey, moveId, zone, o.lookKey, stren);
+    var limb = zone === 'head' ? 'head' : zone === 'body' ? L.targetLimb('mid', a.button) : zone.charAt(zone.length - 1).toLowerCase() + (zone.indexOf('arm') === 0 ? 'Arm' : 'Leg');
+    var guardKind = o.crouch ? 'low' : 'high';
+    if (blocked && !C.guardStops(guardKind, level)) blocked = false;
     if (blocked) {
-      var eff = L.blockEffectiveness(o, level === 'low' || o.crouch ? 'low' : level) * o.style.defense;
-      eff = Math.min(1, eff);
-      dmg *= (1 - 0.9 * eff);
-      limbDmg *= (1 - 0.6 * eff);
+      var br = C.blockHit(o.guard, o, a.dmg, level);
+      dmg = br.chip;
+      if (o.health - dmg < 1) dmg = Math.max(0, o.health - 1);
+      limbDmg *= 0.3;
       o.vx = f.facing * (60 + a.knock * 0.35);
-      o.stun = 0.12;
+      o.stun = stren === 'heavy' ? 0.2 : 0.12;
       o.state = 'block';
       o.react = 'block'; o.reactT = 0.16;
+      if (br.broke) {
+        o.guardBrokenT = C.GUARD.breakStun; o.stun = C.GUARD.breakStun; o.blocking = false; o.state = 'hit';
+        this.say(o.look.name + ': GUARD BREAK', 1.1);
+      }
       this.spark(o.x - f.facing * 30, o.y - (level === 'low' ? 50 : 130), 0x9fd0ff);
       if (window.SFX) SFX.play('block', { strength: strength });
       this.hitstop = 0.04;
       this.shake(2 + strength * 2);
       f.combo = 0;
     } else {
-      o.stun = a.hitstun * (level === 'low' ? 0.9 : 1);
+      var wasPunish = o.punishable && o.parriedT > 0;
+      dmg = row.damage * (wasPunish ? C.GUARD.punishMult : 1);
+      o.stun = row.hitstun * (level === 'low' ? 0.9 : 1);
       o.state = 'hit';
       o.flash = 0.07;
-      o.vx = f.facing * a.knock;
+      o.vx = f.facing * row.knock;
       o.attack = null;
-      o.react = limb === 'head' ? 'head' : level === 'low' ? 'leg' : (a.kind === 'kick' ? 'body' : 'body');
+      o.reactAnim = row.anim;
+      o.animKey = '';
+      o.react = zone === 'head' ? 'head' : zone.indexOf('leg') === 0 ? 'leg' : 'body';
       o.reactLimb = limb;
       o.reactT = o.stun + 0.05;
-      if (a.knockdown || a.launch) { o.down = 0.9; o.stun = 0; o.vy = a.launch ? -380 : 0; if (a.launch) o.y -= 1; o.vx = f.facing * (a.knock + 80); }
+      o.hitAnimDur = o.stun;
+      o.blocking = false;
+      var hinders = C.applyHinder(o, row.hinder, dmg, zone, o.lookKey);
+      if (hinders.indexOf('daze') >= 0) this.say(o.look.name + ' is dazed', 1);
+      if (hinders.indexOf('winded') >= 0) this.say(o.look.name + ': wind knocked out', 1);
+      if (this.stage && (row.hinder === 'knockdown' || a.knockdown || a.launch)) this.stage.react(o.x, 'knockdown');
+      else if (this.stage && stren === 'heavy') this.stage.react(o.x, 'heavy');
+      if (row.hinder === 'knockdown' || a.knockdown || a.launch) { o.down = 0.9; o.recovery = null; o.downSeen = false; o.stun = 0; o.vy = a.launch ? -380 : 0; if (a.launch) o.y -= 1; o.vx = f.facing * (row.knock + 80); o.reactAnim = 'knockdown'; }
+      if (wasPunish) {
+        o.punishable = false;
+        this.say('PUNISH! Battle Queue', 1);
+        var self2 = this;
+        setTimeout(function () { if (!self2.bq && !self2.roundOver && o.health > 0 && f.health > 0) self2.startQueue(f, o); }, 350);
+      }
       this.spark(o.x - f.facing * 30, o.y - (level === 'low' ? 50 : level === 'high' ? 180 : 125), 0xffd166);
       if (window.SFX) {
         SFX.play(dmg >= 12 ? 'heavy' : limb === 'head' ? 'hit_face' : level === 'low' ? 'hit_leg' : 'hit_body', { strength: strength });
@@ -938,6 +1170,11 @@
   FightScene.prototype.endRound = function (winner, label) {
     if (this.roundOver) return;
     this.roundOver = true;
+    if (this.stage) {
+      var loser = winner === this.p1 ? this.p2 : this.p1;
+      this.stage.react(loser.x, 'ko');
+    }
+    if (this.grapple) this.endPair(this.grapple);
     this.roundOverT = this.crowd ? 4 : 3;
     this.bq = null;
     if (!this.crowd) this.gun = null;
@@ -985,7 +1222,7 @@
     var jitter = A.random ? (0.5 + Math.random() * 1.2) : 1;
 
     // continue held movement / block from last decision
-    if (ai.hold > 0) {
+    if (ai.hold > 0 && !(o.attack && ai.wantBlock && ai.act !== 'block')) {
       ai.hold -= dt;
       if (ai.act === 'fwd') fwd();
       else if (ai.act === 'back') back();
@@ -1013,18 +1250,38 @@
       return s;
     }
 
-    // reaction: opponent attacking
+    // reaction: opponent attacking. A guard decided on an earlier swing carries into the next one
+    // if it comes soon (tight guard), otherwise each swing gets a fresh decision.
     var oa = o.attack;
+    if (!oa) ai.guardGap = (ai.guardGap || 0) + dt; else ai.guardGap = 0;
     if (oa && ai.seenAtk !== oa) {
       ai.seenAtk = oa;
-      ai.reactDelay = A.reaction * jitter;
+      // guard comes up during the opponent's wind-up; fast jabs can still beat a slow reaction
+      ai.reactDelay = Math.min(A.reaction * jitter, Math.max(0.03, oa.startup * 0.75));
       var low = oa.level === 'low';
-      ai.wantBlock = Math.random() < A.block;
+      var carry = ai.guardUntil > 0 && Math.random() < A.block;
+      ai.wantBlock = carry || Math.random() < A.block * 0.8;
       ai.blockLow = low;
+      // stop a planned combo so the guard can come up, unless already committed to a swing
+      if (ai.wantBlock && !f.attack) ai.queue = [];
     }
-    if (oa && ai.wantBlock && dist < 230) {
+    if (!oa && ai.guardGap > 0.7) ai.guardUntil = 0;
+    if (ai.guardUntil > 0) ai.guardUntil -= dt;
+    if (oa && ai.wantBlock && dist < 230 && !f.attack) {
       ai.reactDelay -= dt;
-      if (ai.reactDelay <= 0) { back(); if (ai.blockLow) s.down = true; ai.hold = 0.12; ai.act = 'block'; return s; }
+      if (ai.reactDelay <= 0) {
+        s.left = false; s.right = false;
+        back(); if (ai.blockLow) s.down = true;
+        ai.hold = 0; ai.act = 'block';
+        ai.guardUntil = 0.7;
+        return s;
+      }
+    }
+    // after blocking, punish the attacker during their recovery
+    if (ai.guardUntil > 0 && !oa && o.stun > 0 && dist < 190 && !f.attack && f.stun <= 0 && Math.random() < A.punish * dt * 10) {
+      ai.guardUntil = 0;
+      this.aiCombo(f, ai, true);
+      return s;
     }
 
     // punish a whiff: opponent recovering from a missed attack
@@ -1116,12 +1373,13 @@
 
   FightScene.prototype.drawAll = function (dt) {
     this.fx.clear();
-    [this.p1, this.p2].forEach(function (f) { if (f.flash > 0) f.flash -= dt; if (f.state === 'hit' && f.flash <= 0 && !f.attack) f.state = 'idle'; });
+    [this.p1, this.p2].forEach(function (f) { if (f.flash > 0) f.flash -= dt; if (f.state === 'hit' && f.flash <= 0 && !f.attack && !(f.stun > 0) && !(f.windLockT > 0)) f.state = 'idle'; });
     if (FEATURES.weapons) this.drawWeapons();
     this.drawFighter(this.p1);
     this.drawFighter(this.p2);
     this.drawParticles(dt);
     if (this.crowd) this.drawCrowd();
+    if (this.stage) this.stage.update(dt);
     this.drawHud();
   };
 
@@ -1169,7 +1427,48 @@
 
 
   // limb segment drawing, side view facing right, feet at y=0. Profile heads so facing is always clear.
+  FightScene.prototype.drawSpriteFighter = function (f) {
+    var SP = window.SFSprites;
+    if (!SP) return false;
+    var want = SP.want(f);
+    if (want !== f.animKey) { f.animKey = want; f.animT = 0; }
+    var t = f.pairAnim ? (f.pairT || 0) : f.animT;
+    var frame = f.pairAnim && f.pairFrame !== null && f.pairFrame !== undefined ? f.pairFrame : null;
+    if (!f.pairAnim) {
+      // Fit non-looping v3 reactions and getting up to the time the fighter spends in that state.
+      var ve = SP.chars[f.lookKey] && SP.chars[f.lookKey].v3;
+      var vn = ve && ve[want] ? want : (want === 'knockdown' && ve && ve.tackled_takedown ? 'tackled_takedown' : null);
+      if (vn && !ve[vn].loop) {
+        var va = ve[vn], n = va.frames.length;
+        if (want === 'get_up') frame = Math.min(n - 1, Math.floor((1 - Math.max(0, f.getUp) / 0.5) * n));
+        else if (want === 'knockdown') { if (f.ko || f.state === 'ko' || f.downSeen) frame = n - 1; else frame = Math.min(n - 1, Math.floor(f.animT * va.fps * 1.5)); }
+        else if (/^hit_/.test(want) && f.stun > 0) frame = Math.min(n - 1, Math.floor(t * Math.max(va.fps, n / Math.max(0.2, f.hitAnimDur || 0.5))));
+      }
+    }
+    var pick = SP.pick(f.lookKey, want, t, frame);
+    if (!pick) { f.sprite.setVisible(false); return false; }
+    var key = 'sf_' + pick.img.src;
+    if (!this.textures.exists(key)) this.textures.addImage(key, pick.img);
+    var sc = 0.92;
+    f.sprite.setTexture(key).setVisible(true);
+    f.sprite.setOrigin(200 / 400, 340 / 360);
+    f.sprite.setScale(sc);
+    f.sprite.setFlipX(f.facing < 0);
+    var bob = 0;
+    f.sprite.setPosition(f.x, f.y + bob);
+    f.sprite.setAlpha(f.invuln > 0 && Math.floor(f.invuln * 20) % 2 ? 0.6 : 1);
+    if (f.flash > 0) f.sprite.setTintFill(0xffffff); else f.sprite.clearTint();
+    f.sprite.setDepth(f.pairAnim && f.pairDepth ? f.pairDepth : 10);
+    var g = f.gfx;
+    g.clear();
+    g.fillStyle(0x000000, 0.38);
+    g.fillEllipse(f.x, GROUND + 6, 120 * f.look.bulk, 16);
+    return true;
+  };
+
   FightScene.prototype.drawFighter = function (f) {
+    f.animT += 1 / 60;
+    if (this.drawSpriteFighter(f)) return;
     var g = f.gfx;
     g.clear();
     var lk = f.look;
@@ -1458,15 +1757,35 @@
     this.t.qTitle.setVisible(false);
     this.t.qInfo.setVisible(false);
     // top panel
-    g.fillStyle(0x05070c, 0.55); g.fillRect(0, 0, W, 118);
+    g.fillGradientStyle(0x05070c, 0x05070c, 0x05070c, 0x05070c, 0.86, 0.86, 0, 0); g.fillRect(0, 0, W, 140);
     this.healthBar(g, 36, 26, 520, this.p1, false);
     this.healthBar(g, W - 36 - 520, 26, 520, this.p2, true);
-    this.t.p1name.setText(this.p1.look.name.toUpperCase() + '  -  ' + this.p1.style.name);
-    this.t.p2name.setText((this.p2.human ? '(P2)  ' : '') + this.p2.style.name + '  -  ' + this.p2.look.name.toUpperCase());
+    this.t.p1name.setText(this.p1.look.name.toUpperCase());
+    this.t.p2name.setText(this.p2.look.name.toUpperCase());
     this.t.timer.setText(this.mode === 'title' ? '' : String(Math.max(0, this.timer)));
     this.t.round.setText(this.mode === 'title' ? '' : 'ROUND ' + this.round);
     this.t.p1w.setText(this.winsText(this.p1));
     this.t.p2w.setText(this.winsText(this.p2));
+    // Thin guard meters beneath the health bars.
+    [[this.p1, false], [this.p2, true]].forEach(function (e) {
+      var f = e[0], right = e[1], gw = 520, x = right ? W - 36 - gw : 36;
+      var fill = gw * Math.max(0, Math.min(1, f.guard.stamina / f.guard.max));
+      g.fillStyle(0x05070c, 0.65); g.fillRect(x, 56, gw, 4);
+      g.fillStyle(0x8fb8e8, 0.9); g.fillRect(right ? x + gw - fill : x, 56, fill, 4);
+      var labels = [];
+      if (f.status.daze > 0) labels.push('DAZED');
+      if (f.status.winded > 0) labels.push('WINDED');
+      if (L.moveSpeedMultiplier(f) < 0.85) labels.push('LIMPING');
+      var st = self.statusTexts ? self.statusTexts[right ? 1 : 0] : null;
+      if (!self.statusTexts) {
+        self.statusTexts = [
+          self.add.text(176, 92, '', { fontFamily: FONT, fontSize: '13px', color: '#e7d7b5' }).setDepth(40),
+          self.add.text(W - 176, 92, '', { fontFamily: FONT, fontSize: '13px', color: '#e7d7b5' }).setOrigin(1, 0).setDepth(40)
+        ];
+        st = self.statusTexts[right ? 1 : 0];
+      }
+      st.setText(self.mode === 'title' ? '' : labels.join('   '));
+    });
     this.limbIcons(g, 36, 92, this.p1, false);
     this.limbIcons(g, W - 36, 92, this.p2, true);
 
@@ -1474,7 +1793,7 @@
       g.fillStyle(0x000000, 0.55); g.fillRect(0, 0, W, H);
       this.t.banner.setText('STREET FIGHT');
       this.t.sub.setText('Press Cross or Enter to start');
-      this.t.hint.setText('Square left punch   Triangle right punch   X left kick   Circle right kick   R1 Battle Queue   Options settings');
+      this.t.hint.setText('Square / Triangle punch    X / Circle kick    L1 tackle    R1 parry    R2 Battle Queue    Options settings');
     } else {
       this.t.hint.setText(this.exhaustT > 0 ? 'Exhausted: Battle Queue locked for ' + Math.ceil(this.exhaustT) + 's' : '');
     }
@@ -1495,8 +1814,8 @@
   };
 
   FightScene.prototype.healthBar = function (g, x, y, w, f, right) {
-    g.fillStyle(0x0b0e15, 1); g.fillRoundedRect(x - 4, y - 4, w + 8, 32, 6);
-    g.lineStyle(2, 0x3b4a66, 1); g.strokeRoundedRect(x - 4, y - 4, w + 8, 32, 6);
+    g.fillStyle(0x0b0e15, 0.92); g.fillRoundedRect(x - 3, y - 3, w + 6, 30, 4);
+    g.lineStyle(1, 0xc7b58c, 0.55); g.strokeRoundedRect(x - 3, y - 3, w + 6, 30, 4);
     var pct = f.health / f.maxHealth;
     var fw = Math.max(0, (w) * pct);
     var col = pct > 0.5 ? 0xf2c14e : pct > 0.25 ? 0xf28c28 : 0xe63946;

@@ -1,0 +1,499 @@
+{
+  "fighter": "bruiser",
+  "facing": "right",
+  "frameWidth": 400,
+  "frameHeight": 360,
+  "anchor": {
+    "x": 200,
+    "y": 340
+  },
+  "sheetWidth": 1600,
+  "sheetHeight": 3960,
+  "totalFrames": 33,
+  "animations": {
+    "idle": {
+      "fps": 6,
+      "loop": true,
+      "row": 0,
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/idle_0.png",
+          "x": 0,
+          "y": 0,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 1,
+          "file": "frames/idle_1.png",
+          "x": 400,
+          "y": 0,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 2,
+          "file": "frames/idle_2.png",
+          "x": 800,
+          "y": 0,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 3,
+          "file": "frames/idle_3.png",
+          "x": 1200,
+          "y": 0,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        }
+      ]
+    },
+    "walk": {
+      "fps": 8,
+      "loop": true,
+      "row": 1,
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/walk_0.png",
+          "x": 0,
+          "y": 360,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 1,
+          "file": "frames/walk_1.png",
+          "x": 400,
+          "y": 360,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 2,
+          "file": "frames/walk_2.png",
+          "x": 800,
+          "y": 360,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 3,
+          "file": "frames/walk_3.png",
+          "x": 1200,
+          "y": 360,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        }
+      ]
+    },
+    "jab": {
+      "fps": 14,
+      "loop": false,
+      "row": 2,
+      "frameCount": 3,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/jab_0.png",
+          "x": 0,
+          "y": 720,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 1,
+          "file": "frames/jab_1.png",
+          "x": 400,
+          "y": 720,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 2,
+          "file": "frames/jab_2.png",
+          "x": 800,
+          "y": 720,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        }
+      ]
+    },
+    "cross": {
+      "fps": 12,
+      "loop": false,
+      "row": 3,
+      "frameCount": 3,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/cross_0.png",
+          "x": 0,
+          "y": 1080,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 1,
+          "file": "frames/cross_1.png",
+          "x": 400,
+          "y": 1080,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 2,
+          "file": "frames/cross_2.png",
+          "x": 800,
+          "y": 1080,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        }
+      ]
+    },
+    "wild_swing": {
+      "fps": 10,
+      "loop": false,
+      "row": 4,
+      "frameCount": 4,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/wild_swing_0.png",
+          "x": 0,
+          "y": 1440,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 1,
+          "file": "frames/wild_swing_1.png",
+          "x": 400,
+          "y": 1440,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 2,
+          "file": "frames/wild_swing_2.png",
+          "x": 800,
+          "y": 1440,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 3,
+          "file": "frames/wild_swing_3.png",
+          "x": 1200,
+          "y": 1440,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        }
+      ]
+    },
+    "kick_l": {
+      "fps": 12,
+      "loop": false,
+      "row": 5,
+      "frameCount": 3,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/kick_l_0.png",
+          "x": 0,
+          "y": 1800,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 1,
+          "file": "frames/kick_l_1.png",
+          "x": 400,
+          "y": 1800,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 2,
+          "file": "frames/kick_l_2.png",
+          "x": 800,
+          "y": 1800,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        }
+      ]
+    },
+    "kick_r": {
+      "fps": 11,
+      "loop": false,
+      "row": 6,
+      "frameCount": 3,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/kick_r_0.png",
+          "x": 0,
+          "y": 2160,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 1,
+          "file": "frames/kick_r_1.png",
+          "x": 400,
+          "y": 2160,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 2,
+          "file": "frames/kick_r_2.png",
+          "x": 800,
+          "y": 2160,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        }
+      ]
+    },
+    "block": {
+      "fps": 8,
+      "loop": false,
+      "row": 7,
+      "frameCount": 2,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/block_0.png",
+          "x": 0,
+          "y": 2520,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 1,
+          "file": "frames/block_1.png",
+          "x": 400,
+          "y": 2520,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        }
+      ]
+    },
+    "hit_head": {
+      "fps": 10,
+      "loop": false,
+      "row": 8,
+      "frameCount": 2,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/hit_head_0.png",
+          "x": 0,
+          "y": 2880,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 1,
+          "file": "frames/hit_head_1.png",
+          "x": 400,
+          "y": 2880,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        }
+      ]
+    },
+    "hit_body": {
+      "fps": 10,
+      "loop": false,
+      "row": 9,
+      "frameCount": 2,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/hit_body_0.png",
+          "x": 0,
+          "y": 3240,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 1,
+          "file": "frames/hit_body_1.png",
+          "x": 400,
+          "y": 3240,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        }
+      ]
+    },
+    "knockdown": {
+      "fps": 8,
+      "loop": false,
+      "row": 10,
+      "frameCount": 3,
+      "frames": [
+        {
+          "index": 0,
+          "file": "frames/knockdown_0.png",
+          "x": 0,
+          "y": 3600,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 1,
+          "file": "frames/knockdown_1.png",
+          "x": 400,
+          "y": 3600,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        },
+        {
+          "index": 2,
+          "file": "frames/knockdown_2.png",
+          "x": 800,
+          "y": 3600,
+          "w": 400,
+          "h": 360,
+          "anchor": {
+            "x": 200,
+            "y": 340
+          }
+        }
+      ]
+    }
+  }
+}
